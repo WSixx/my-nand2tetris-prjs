@@ -1,0 +1,3 @@
+HalfAdder, FullAdder, Add16, Inc16, ALU
+Recomendacao usar os chips Build-in em vez dos meus
+Manter a pasta do prj2 limpa...
