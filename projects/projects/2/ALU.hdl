@@ -40,5 +40,43 @@ CHIP ALU {
         ng;      // if (out < 0)  equals 1, else 0
 
     PARTS:
-    //// Replace this comment with your code.
+    // Mux sel = 0,  a.
+    // Mux sel = 1,  b.
+
+    //if (zx == 1) sets x = 0 
+    // Se zx == 1 passa X caso nao false que equivale a 0
+    Mux16(a= x, b= false, sel= zx, out= outx1);
+    // if (nx == 1) sets x = !x       // bitwise not
+    Not16(in= outx1, out= outx2);
+    // Caso nx == 1 devolvo B = !x
+    Mux16(a= outx1, b= outx2, sel= nx, out= outx3);
+    
+    // Y if (zy == 1) sets y = 0 
+    Mux16(a= y, b= false, sel= zy, out= outy1);
+    // if (ny == 1) sets y = !y       // bitwise not
+    Not16(in= outy1, out= outy2);
+    Mux16(a= outy1, b= outy2, sel= ny, out= outy3);
+
+    //if (f == 1)  sets out = x + y
+    Add16(a= outx3, b= outy3, out= outxplusy);
+    And16(a= outx3, b= outy3, out= outxandy);
+    // if (f == 1)  sets out = x + y
+    // if (f == 0)  sets out = x & y
+    Mux16(a= outxandy, b= outxplusy, sel= f, out= outf);
+
+    //// if (no == 1) sets out = !out
+    Not16(in= outf, out= outno1);
+    Mux16(a= outf, b= outno1, sel= no, out=out, out[15]=ng, out[0..7]=zr1, out[8..15]=zr2);
+   
+    // Le 
+    Or8Way(in= zr1, out= zrout1);
+    Or8Way(in= zr2, out= zrout2);
+    Or(a= zrout1, b= zrout2, out= zroutor);
+    Not(in= zroutor, out= zr);
+    
+
+    // BIT mais a esquerda 15 nesse caso Sinal
+    // zr,      // if (out == 0) equals 1, else 0
+    // ng;      // if (out < 0)  equals 1, else 0
+
 }
