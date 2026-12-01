@@ -10,7 +10,12 @@
 CHIP Bit {
     IN in, load;
     OUT out;
+    
+    // Mux sel = 0,  a.
+    // Mux sel = 1,  b.
 
     PARTS:
-    //// Replace this comment with your code.
+    Mux(a= out1, b= in, sel= load, out= out2);
+    DFF(in= out2, out= out, out=out1);
+   
 }
