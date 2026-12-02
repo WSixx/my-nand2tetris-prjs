@@ -12,6 +12,20 @@ CHIP PC {
     IN in[16],inc, load, reset;
     OUT out[16];
     
+    // Por prioridade
+    //Prioridade	Condição de controle	           | Próximo valor armazenado (out(t+1))
+    //1ª (maior)	reset == 1	                       | 0 (false)
+    //2ª            load == 1 (e reset == 0)	       | in (novo endereço de salto)
+    //3ª	        inc == 1 (e reset == 0, load == 0) | out(t) + 1 (próxima instrução)
+    //4ª            (padrão)Todos em 0out(t)           | (mantém o valor atual)
+    
     PARTS:
-    //// Replace this comment with your code.
+    Inc16(in= out4, out= out0);
+    Mux16(a= out4, b= out0, sel= inc, out= out1);
+    Mux16(a= out1, b= in, sel= load, out= out2);
+    Mux16(a= out2, b= false, sel= reset, out= out3);
+    Register(in= out3, load=true, out= out, out=out4);
 }
+//  Mux(a= out1, b= in, sel= load, out= out2);
+//    DFF(in= out2, out= out, out=out1);
+  
